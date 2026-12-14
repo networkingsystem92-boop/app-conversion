@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Monitoring and Device Discovery System: Project Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    fontFamily: { sans: ['"Public Sans"', 'system-ui', 'sans-serif'] },
+    colors: { paper: '#F2F5F7', ink: '#10222E', mute: '#5B6B77', line: '#D5DDE3', signal: '#0E7C86' },
+  } } };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print { header nav, .no-print { display: none !important; } body { background: #fff; } }
+  .prose-p { line-height: 1.7; max-width: 68ch; }
+  ul.list { list-style: disc; padding-left: 1.25rem; max-width: 68ch; }
+  ul.list li { margin-top: .5rem; line-height: 1.65; }
+</style>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+
+<header class="border-b border-line bg-white">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+    <p class="text-sm font-semibold">Placement Year Project Report</p>
+    <nav class="flex gap-4 text-sm" aria-label="Site">
+      <a class="text-signal underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-signal" href="index.html">Dashboard</a>
+      <a class="text-signal underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-signal" href="https://github.com/networkingsystem92-boop/Network-Monitoring-and-Device-Discovery-System">GitHub</a>
+      <button onclick="window.print()" class="no-print text-signal underline-offset-2 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-signal">Print or save as PDF</button>
+    </nav>
+  </div>
+</header>
+
+<div class="mx-auto max-w-5xl gap-10 px-4 py-8 sm:px-6 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)]">
+
+  <aside class="no-print mb-8 lg:mb-0">
+    <nav class="lg:sticky lg:top-6" aria-label="Contents">
+      <p class="text-sm font-semibold">Contents</p>
+      <ol class="mt-3 space-y-1.5 text-sm text-mute">
+        <li><a class="hover:text-ink" href="#abstract">Abstract</a></li>
+        <li><a class="hover:text-ink" href="#introduction">1. Introduction</a></li>
+        <li><a class="hover:text-ink" href="#problem">2. Problem statement</a></li>
+        <li><a class="hover:text-ink" href="#aim">3. Aim and objectives</a></li>
+        <li><a class="hover:text-ink" href="#scope">4. Project scope</a></li>
+        <li><a class="hover:text-ink" href="#tools">5. Technologies and tools</a></li>
+        <li><a class="hover:text-ink" href="#design">6. System design</a></li>
+        <li><a class="hover:text-ink" href="#method">7. Methodology</a></li>
+        <li><a class="hover:text-ink" href="#testing">8. Testing plan</a></li>
+        <li><a class="hover:text-ink" href="#results">9. Expected results</a></li>
+        <li><a class="hover:text-ink" href="#conclusion">10. Conclusion</a></li>
+        <li><a class="hover:text-ink" href="#links">11. Project links</a></li>
+        <li><a class="hover:text-ink" href="#references">12. References</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main class="min-w-0 rounded-lg border border-line bg-white p-6 sm:p-10">
+
+    <div class="border-b border-line pb-8">
+      <p class="text-sm text-mute">Project 1</p>
+      <h1 class="mt-2 text-3xl font-bold leading-tight sm:text-4xl">Network Monitoring and Device Discovery System</h1>
+      <p class="mt-3 max-w-[60ch] text-lg text-mute">A proposed system for discovering, identifying and monitoring devices on a network</p>
+      <dl class="mt-6 grid max-w-xl grid-cols-[8rem_1fr] gap-y-2 text-sm">
+        <dt class="font-semibold">Student name</dt><dd>Durga Pavan Kalyan Kalisetty</dd>
+        <dt class="font-semibold">University</dt><dd>University of East London</dd>
+        <dt class="font-semibold">Programme</dt><dd>Computer Science</dd>
+        <dt class="font-semibold">Submission</dt><dd>Placement Year Project Report</dd>
+      </dl>
+    </div>
+
+    <section id="abstract" class="scroll-mt-6 pt-8">
+      <h2 class="text-xl font-bold">Abstract</h2>
+      <p class="prose-p mt-3">This report presents a proposed Network Monitoring and Device Discovery System designed to find the devices connected to a network, record their key attributes, and observe their status and activity over time. The project focuses on automated device discovery, identification of IP and MAC addresses and device types, continuous availability and traffic monitoring, detection of new or unknown devices, alert generation, and the storage of device and event records for later analysis. A dashboard is proposed to help an administrator view the current device inventory and respond to changes. The planned implementation uses Python, Nmap or Scapy, Flask or Django, a relational or document database, and a Linux environment.</p>
+    </section>
+
+    <section id="introduction" class="scroll-mt-6 pt-8">
+      <h2 class="text-xl font-bold">1. Introduction</h2>
+      <p class="prose-p mt-3">Computer networks often contain many connected devices such as laptops, phones, servers, printers and IoT equipment. When administrators do not have an accurate, up-to-date list of these devices, it becomes difficult to manage the network, spot faults, or notice devices that should not be present. A monitoring and device discovery solution can help an administrator see what is connected and how it behaves. This project proposes a system that discovers devices, records their details, monitors their availability and traffic, stores events, and presents useful information through a dashboard.</p>
+    </section>
+
+    <section id="problem" class="scroll-mt-6 pt-8">
+      <h2 class="text-xl font-bold">2. Problem Statement</h2>
+      <p class="prose-p mt-3">Without suitable discovery and monitoring, unknown or unauthorised devices may join the network unnoticed, devices may go offline without warning, and administrators may lack a central record of what is connected. Manual inventories quickly become out of date. The proposed system aims to make the network more visible by combining device discovery, status monitoring, traffic observation, alerts, and record storage.</p>
+    </section>
+
+    <section id="aim" class="scroll-mt-6 pt-8">
+      <h2 class="text-xl font-bold">3. Aim and Objectives</h2>
+      <p class="prose-p mt-3"><strong>Aim:</strong> To design and develop a network monitoring and device discovery system that finds connected devices, monitors their status and activity, and informs an administrator through alerts and a dashboard.</p>
+      <ul class="list mt-2">
+        <li>Discover active devices on a network automatically within an authorised test environment.</li>
+        <li>Identify devices using attributes such as IP address, MAC address, hostname, vendor and open services.</li>
+        <li>Monitor device availability and basic traffic activity over time.</li>
+        <li>Detect new, unknown or disappeared devices and generate alerts when changes occur.</li>
+        <li>Store the device inventory and monitoring logs so that changes can be reviewed and analysed later.</li>
+        <li>Provide a dashboard showing the device inventory, network activity and relevant events.</li>
+      </ul>
+    </section>
+
+    <section id="scope" class="scroll-mt-6 pt-8">
+      <h2 class="text-xl font-bold">4. Project Scope</h2>
+      <ul class="list mt-2">
+        <li>Scan and observe devices on a controlled, authorised network environment.</li>
+        <li>Collect selected device attributes and connection information.</li>
+        <li>Implement logic for detecting new devices and status changes, where suitable test devices are available.</li>
+        <li>Record details such as timestamps, IP and MAC addresses, device type, status, and the reason for each event.</li>
+        <li>Display the device inventory, alerts, and stored logs through a dashboard.</li>
+        <li>The project is an educational prototype; it is not intended to discover every device in every environment or replace enterprise network management products.</li>
+      </ul>
+    </section>
+
+    <section id="tools" class="scroll-mt-6 pt-8">
+      <h2 class="text-xl font-bold">5. Technologies and Tools</h2>
+      <div class="mt-3 overflow-x-auto rounded-md border border-line">
+        <table class="w-full min-w-[480px] text-left text-sm">
+          <thead class="bg-paper text-xs font-semibold text-mute"><tr><th class="px-4 py-2.5">Technology / tool</th><th class="px-4 py-2.5">Proposed role in the project</th></tr></thead>
+          <tbody class="divide-y divide-line align-top">
+            <tr><td class="px-4 py-3 font-medium">Python</td><td class="px-4 py-3">Core programming language for scanning, device identification, monitoring logic, and application logic.</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Nmap or Scapy</td><td class="px-4 py-3">Nmap may be used for host and service discovery; Scapy may be used to send ARP requests and inspect packets programmatically. Wireshark may support validation.</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Flask or Django</td><td class="px-4 py-3">A web framework for presenting the dashboard and handling application routes.</td></tr>
+            <tr><td class="px-4 py-3 font-medium">MySQL or MongoDB</td><td class="px-4 py-3">A database option for storing devices, status history, alerts, and logs.</td></tr>
+            <tr><td class="px-4 py-3 font-medium">Linux</td><td class="px-4 py-3">A suitable environment for network tools and controlled testing.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="design" class="scroll-mt-6 pt-8">
+      <h2 class="text-xl font-bold">6. Proposed System Design</h2>
+      <p class="prose-p mt-3">A proposed flow is shown below. The discovery component scans only authorised address ranges. The identification component records device attributes. The monitoring component checks status and activity, and detected changes are stored and then displayed for review.</p>
+      <ol class="mt-4 grid gap-2 text-sm sm:grid-cols-5" aria-label="System flow">
+        <li class="rounded-md border border-line bg-paper p-3 font-medium">Network</li>
+        <li class="rounded-md border border-line bg-paper p-3 font-medium">Device discovery scan</li>
+        <li class="rounded-md border border-line bg-paper p-3 font-medium">Identification and classification</li>
+        <li class="rounded-md border border-line bg-paper p-3 font-medium">Inventory, status and event database</li>
+        <li class="rounded-md border border-signal/40 bg-signal/10 p-3 font-medium">Dashboard and administrator alerts</li>
+      </ol>
+    </section>
+
+    <section id="method" class="scroll-mt-6 pt-8">
+      <h2 class="text-xl font-bold">7. Implementation Methodology</h2>
+      <h3 class="mt-5 font-semibold">7.1 Requirements analysis</h3>
+      <p class="prose-p mt-1">Identify the monitoring and discovery requirements, target network range, device attributes to record, and dashboard information. Confirm that all scanning, traffic collection and tests are authorised.</p>
+      <h3 class="mt-5 font-semibold">7.2 Environment setup</h3>
+      <p class="prose-p mt-1">Prepare a Linux test environment with several test devices or virtual machines, and install Python and the selected scanning and web-development tools.</p>
+      <h3 class="mt-5 font-semibold">7.3 Device discovery</h3>
+      <p class="prose-p mt-1">Configure ARP, ping or port-based discovery scans of the authorised range and collect only the information required for the project.</p>
+      <h3 class="mt-5 font-semibold">7.4 Identification and monitoring logic</h3>
+      <p class="prose-p mt-1">Develop and test logic to identify devices by MAC vendor, hostname and open services, to check availability at regular intervals, and to flag new, unknown or missing devices.</p>
+      <h3 class="mt-5 font-semibold">7.5 Logging and storage</h3>
+      <p class="prose-p mt-1">Store the device inventory and events with useful context, including time, IP and MAC address, device type, status, and the reason for each event.</p>
+      <h3 class="mt-5 font-semibold">7.6 Dashboard and alerts</h3>
+      <p class="prose-p mt-1">Build a dashboard to display the device inventory, status, traffic summaries and alerts. Provide a notification mechanism appropriate to the prototype.</p>
+      <h3 class="mt-5 font-semibold">7.7 Evaluation</h3>
+      <p class="prose-p mt-1">Run controlled test scenarios, compare expected and detected devices and changes, review false positives and missed devices, and document limitations.</p>
+    </section>
+
+    <section id="testing" class="scroll-mt-6 pt-8">
+      <h2 class="text-xl font-bold">8. Testing and Evaluation Plan</h2>
+      <ul class="list mt-2">
+        <li><strong>Normal discovery test:</strong> confirm that the known test devices on the network are found and listed correctly.</li>
+        <li><strong>New-device scenario:</strong> connect an additional test device and check whether it is detected and flagged as new.</li>
+        <li><strong>Offline-device scenario:</strong> disconnect a test device and check whether the status change is recorded and an alert is raised.</li>
+        <li><strong>Attribute recording test:</strong> confirm that IP address, MAC address, hostname and device type are stored correctly.</li>
+        <li><strong>Alert test:</strong> verify that an alert is generated when a test event meets the configured rule.</li>
+        <li><strong>Log and dashboard test:</strong> confirm that stored devices and events appear accurately and can be reviewed.</li>
+      </ul>
+    </section>
+
+    <section id="results" class="scroll-mt-6 pt-8">
+      <h2 class="text-xl font-bold">9. Expected Results and Outcomes</h2>
+      <p class="prose-p mt-3">The expected outcome is a working prototype with a dashboard showing the current device inventory, network activity, and notifications when new, unknown or unavailable devices are detected. The system should retain records for future analysis and demonstrate how basic discovery and monitoring can support an administrator. Actual discovery accuracy will depend on the scanning methods, network environment, and quality of test data.</p>
+    </section>
+
+    <section id="conclusion" class="scroll-mt-6 pt-8">
+      <h2 class="text-xl font-bold">10. Conclusion</h2>
+      <p class="prose-p mt-3">This project proposes a practical introduction to network monitoring and device discovery. By combining device discovery, identification, status monitoring, alerting, record storage, and a dashboard, the system aims to make connected devices easier to see and manage. Evaluation in a controlled environment will help assess the prototype’s usefulness and identify areas for improvement.</p>
+    </section>
+
+    <section id="links" class="scroll-mt-6 pt-8">
+      <h2 class="text-xl font-bold">11. Project Links</h2>
+      <dl class="mt-3 space-y-3 text-sm">
+        <div><dt class="font-semibold">GitHub repository</dt><dd><a class="break-all text-signal underline underline-offset-2" href="https://github.com/networkingsystem92-boop/Network-Monitoring-and-Device-Discovery-System">https://github.com/networkingsystem92-boop/Network-Monitoring-and-Device-Discovery-System</a></dd></div>
+        <div><dt class="font-semibold">Live website</dt><dd><a class="break-all text-signal underline underline-offset-2" href="https://networkingsystem92-boop.github.io/Network-Monitoring-and-Device-Discovery-System/">https://networkingsystem92-boop.github.io/Network-Monitoring-and-Device-Discovery-System/</a></dd></div>
+      </dl>
+    </section>
+
+    <section id="references" class="scroll-mt-6 pt-8">
+      <h2 class="text-xl font-bold">12. References</h2>
+      <ul class="list mt-2 text-sm">
+        <li>Nmap documentation, <a class="text-signal underline underline-offset-2" href="https://nmap.org/docs.html">https://nmap.org/docs.html</a></li>
+        <li>Scapy documentation, <a class="text-signal underline underline-offset-2" href="https://scapy.net/">https://scapy.net/</a></li>
+        <li>Flask documentation, <a class="text-signal underline underline-offset-2" href="https://flask.palletsprojects.com/">https://flask.palletsprojects.com/</a></li>
+        <li>Django documentation, <a class="text-signal underline underline-offset-2" href="https://docs.djangoproject.com/">https://docs.djangoproject.com/</a></li>
+        <li>MySQL documentation, <a class="text-signal underline underline-offset-2" href="https://dev.mysql.com/doc/">https://dev.mysql.com/doc/</a></li>
+        <li>MongoDB documentation, <a class="text-signal underline underline-offset-2" href="https://www.mongodb.com/docs/">https://www.mongodb.com/docs/</a></li>
+      </ul>
+      <p class="mt-8 max-w-[68ch] rounded-md bg-paper p-4 text-sm text-mute"><strong class="text-ink">Note:</strong> This report describes a proposed project plan. Implementation details, measured results, screenshots, and conclusions based on completed testing should be added after the project work has been carried out.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>
